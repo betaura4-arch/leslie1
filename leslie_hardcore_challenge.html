@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>❤️ LESLIE - DÉFI HARDCORE ❤️</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;700&family=Playfair+Display:wght@700&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Fredoka', sans-serif;
+            background: linear-gradient(135deg, #FF1493 0%, #FF69B4 50%, #FFB6D9 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: auto;
+            padding: 20px;
+        }
+
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            animation: fadeOut 0.5s ease-in 3.5s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                pointer-events: none;
+            }
+        }
+
+        .intro-content {
+            text-align: center;
+            color: white;
+        }
+
+        .intro-title {
+            font-size: 3em;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 20px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        .intro-text {
+            font-size: 1.5em;
+            margin: 20px 0;
+            animation: slideUp 0.8s ease-out 0.3s backwards;
+        }
+
+        .creator-credit {
+            margin-top: 40px;
+            font-size: 1.3em;
+            color: #00FF64;
+            animation: glow 2s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                text-shadow: 0 0 10px #00FF64;
+            }
+            50% {
+                text-shadow: 0 0 20px #00FF64, 0 0 30px #00FF64;
+            }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.98);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(199, 21, 133, 0.4);
+            max-width: 750px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .love-message {
+            font-size: 2.8em;
+            color: #FF1493;
+            font-family: 'Playfair Display', serif;
+            margin: 10px 0;
+            font-weight: bold;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.12); }
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: #C71585;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .level-badge {
+            display: inline-block;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #FF1493, #FF69B4);
+            color: white;
+            border-radius: 25px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .challenge-message {
+            margin: 20px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.1), rgba(255, 105, 180, 0.1));
+            border-radius: 15px;
+            border-left: 4px solid #FF1493;
+            font-style: italic;
+            color: #C71585;
+            line-height: 1.7;
+        }
+
+        .game-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #FFB6D9 0%, #FF69B4 100%);
+            padding: 12px;
+            border-radius: 12px;
+            color: white;
+            font-weight: bold;
+        }
+
+        .info-label {
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        .info-value {
+            font-size: 1.8em;
+            margin-top: 5px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 25px;
+            background: #e0e0e0;
+            border-radius: 15px;
+            margin: 15px 0;
+            overflow: hidden;
+            border: 2px solid #FF1493;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FF1493, #FFB6D9);
+            width: 0%;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 0.8em;
+        }
+
+        .difficulty-display {
+            margin: 15px 0;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(255, 0, 0, 0.1), rgba(255, 69, 0, 0.1));
+            border-radius: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #DC143C;
+        }
+
+        #gameContainer {
+            display: inline-block;
+            border: 12px solid #FF1493;
+            border-radius: 25px;
+            box-shadow: 0 15px 50px rgba(199, 21, 133, 0.4);
+            overflow: hidden;
+            background: linear-gradient(135deg, #FFE4E1 0%, #FFB6D9 100%);
+            margin: 20px 0;
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 12px 28px;
+            font-size: 0.95em;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, #FF1493 0%, #C71585 100%);
+            color: white;
+            box-shadow: 0 6px 20px rgba(255, 20, 147, 0.4);
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 20, 147, 0.6);
+        }
+
+        .message-box {
+            margin: 20px 0;
+            padding: 15px;
+            background: linear-gradient(135deg, rgba(255, 20, 147, 0.1), rgba(255, 105, 180, 0.1));
+            border-radius: 12px;
+            border-left: 4px solid #FF1493;
+            font-style: italic;
+            color: #C71585;
+        }
+
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            opacity: 0;
+            animation: float-up 3s ease-in infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 1;
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100vh) rotate(360deg);
+            }
+        }
+
+        .level-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 5000;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .level-transition.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .transition-content {
+            color: white;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .transition-content h2 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            animation: pulse 1s ease-in-out;
+        }
+
+        .transition-content p {
+            font-size: 1.5em;
+            margin: 10px 0;
+        }
+
+        .danger-indicator {
+            display: inline-block;
+            padding: 8px 16px;
+            background: #FF4444;
+            color: white;
+            border-radius: 20px;
+            font-weight: bold;
+            margin: 10px 0;
+            animation: shake 0.5s ease-in-out infinite;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="intro-screen">
+        <div class="intro-content">
+            <div class="intro-title">💻 CODE CRÉATIF 💻</div>
+            <div class="intro-text">Un défi HARDCORE créé juste pour TOI...</div>
+            <div class="intro-text">⚠️ LA DIFFICULTÉ AUGMENTE À CHAQUE NIVEAU ⚠️</div>
+            <div class="creator-credit">✨ Fait par TON AMOUR ✨</div>
+        </div>
+    </div>
+
+    <div class="level-transition" id="levelTransition">
+        <div class="transition-content">
+            <h2 id="transitionTitle">BRAVO! 🎉</h2>
+            <p id="transitionMessage">Tu as réussi le niveau!</p>
+            <p id="nextLevel">Niveau suivant en cours...</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="love-message">💕 LESLIE 💕</div>
+            <div class="subtitle">Défi HARDCORE Sans Pitié</div>
+            <div class="level-badge" id="levelBadge">🔴 NIVEAU 1</div>
+        </div>
+
+        <div class="challenge-message" id="challengeMessage">
+            "Leslie, ce jeu n'a qu'UN seul mode: DIFFICILE! 
+            Chaque niveau que tu complètes, le suivant sera ENCORE PLUS DIFFICILE.
+            Je veux voir si tu peux me surpasser! Bonne chance bébé! 😈💕"
+        </div>
+
+        <div class="game-info">
+            <div class="info-box">
+                <div class="info-label">❤️ Score</div>
+                <div class="info-value" id="score">0</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">✨ Moves</div>
+                <div class="info-value" id="moves">20</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">🎯 Objectif</div>
+                <div class="info-value" id="target">1000</div>
+            </div>
+            <div class="info-box">
+                <div class="info-label">💥 Combo</div>
+                <div class="info-value" id="combo">0x</div>
+            </div>
+        </div>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill">0%</div>
+        </div>
+
+        <div class="difficulty-display" id="difficultyDisplay">
+            🔒 6 Cases Verrouillées | ❄️ 5 Cases Gelées | 🧠 8 Types de Cœurs
+        </div>
+
+        <div id="gameContainer"></div>
+
+        <div class="controls">
+            <button class="btn-restart" onclick="location.reload()">🔄 Recommencer</button>
+        </div>
+
+        <div class="message-box" id="levelMessage">
+            💪 C'est parti! Montre-moi de quoi tu es capable!
+        </div>
+    </div>
+
+    <script>
+        // Configuration des niveaux progressifs
+        const DIFFICULTY_PROGRESSION = [
+            {
+                level: 1,
+                name: '🔴 NIVEAU 1',
+                gridSize: 8,
+                moves: 20,
+                heartTypes: 4,
+                targetScore: 1000,
+                lockedCells: 6,
+                frozenCells: 5,
+                emoji: '🔥',
+                message: '💪 C\'est parti! Montre-moi de quoi tu es capable!',
+                nextLevelMessage: 'FÉLICITATIONS! Tu passes au niveau 2! ⚠️'
+            },
+            {
+                level: 2,
+                name: '🔥 NIVEAU 2',
+                gridSize: 8,
+                moves: 18,
+                heartTypes: 5,
+                targetScore: 1300,
+                lockedCells: 8,
+                frozenCells: 7,
+                emoji: '💥',
+                message: '😤 Ça commence à chauffer! Peux-tu suivre?',
+                nextLevelMessage: 'INCROYABLE! Tu domines! Niveau 3 débloqué! 💪'
+            },
+            {
+                level: 3,
+                name: '💀 NIVEAU 3',
+                gridSize: 8,
+                moves: 16,
+                heartTypes: 6,
+                targetScore: 1600,
+                lockedCells: 10,
+                frozenCells: 8,
+                emoji: '⚡',
+                message: '😈 Maintenant c\'est du VRAI défi! Peux-tu tenir le coup?',
+                nextLevelMessage: 'WOW! Tu es FOLLE! Niveau 4 attend! 🔥🔥🔥'
+            },
+            {
+                level: 4,
+                name: '⚡ NIVEAU 4',
+                gridSize: 8,
+                moves: 14,
+                heartTypes: 7,
+                targetScore: 1900,
+                lockedCells: 12,
+                frozenCells: 10,
+                emoji: '💢',
+                message: '🤯 Le chaos commence! Tu peux encore gagner?',
+                nextLevelMessage: 'C\'EST POSSIBLE?! Niveau 5... L\'ARMAGEDDON! 😱'
+            },
+            {
+                level: 5,
+                name: '💢 NIVEAU 5',
+                gridSize: 8,
+                moves: 12,
+                heartTypes: 8,
+                targetScore: 2200,
+                lockedCells: 14,
+                frozenCells: 12,
+                emoji: '🌪️',
+                message: '🌪️ LA TEMPÊTE! Presque personne n\'arrive ici!',
+                nextLevelMessage: 'TU EXISTES VRAIMENT?! Niveau 6... LE CAUCHEMAR! 👹'
+            },
+            {
+                level: 6,
+                name: '🌪️ NIVEAU 6',
+                gridSize: 8,
+                moves: 10,
+                heartTypes: 8,
+                targetScore: 2500,
+                lockedCells: 16,
+                frozenCells: 14,
+                emoji: '👹',
+                message: '👹 BIENVENUE EN ENFER! Aucune pitié!',
+                nextLevelMessage: 'DÉESSE! Tu es INARRÊTABLE! Niveau 7... LE FINAL! 🏆'
+            },
+            {
+                level: 7,
+                name: '👹 NIVEAU 7',
+                gridSize: 8,
+                moves: 8,
+                heartTypes: 8,
+                targetScore: 2800,
+                lockedCells: 18,
+                frozenCells: 16,
+                emoji: '💀',
+                message: '💀 LE DERNIER ÉTAGE! Les champions font demi-tour ici!',
+                nextLevelMessage: 'IMPOSSIBLE! Tu as GAGNÉ LE JEU! 🏆🏆🏆'
+            }
+        ];
+
+        const HEART_TYPES = [
+            { emoji: '❤️', color: 0xFF1493 },
+            { emoji: '🧡', color: 0xFF69B4 },
+            { emoji: '💕', color: 0xFF0000 },
+            { emoji: '💖', color: 0xFF00FF },
+            { emoji: '💗', color: 0xFFB6D9 },
+            { emoji: '💝', color: 0xFF4500 },
+            { emoji: '💞', color: 0xFF1744 },
+            { emoji: '💓', color: 0xFF6090 }
+        ];
+
+        let currentLevelIndex = 0;
+        let gameInstance = null;
+
+        function getCurrentLevel() {
+            return DIFFICULTY_PROGRESSION[currentLevelIndex];
+        }
+
+        function startGame() {
+            const level = getCurrentLevel();
+            
+            document.getElementById('levelBadge').textContent = level.name;
+            document.getElementById('target').textContent = level.targetScore;
+            document.getElementById('levelMessage').textContent = level.message;
+            document.getElementById('moves').textContent = level.moves;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('difficultyDisplay').innerHTML = 
+                `🔒 ${level.lockedCells} Cases Verrouillées | ❄️ ${level.frozenCells} Cases Gelées | 🧠 ${level.heartTypes} Types de Cœurs`;
+
+            if (gameInstance) {
+                gameInstance.scene.stop();
+            }
+
+            const config = {
+                type: Phaser.AUTO,
+                parent: 'gameContainer',
+                width: 20 + level.gridSize * 50,
+                height: 20 + level.gridSize * 50,
+                backgroundColor: '#FFE4E1',
+                scene: createGameScene(level),
+                physics: {
+                    default: 'arcade',
+                    arcade: { debug: false }
+                }
+            };
+
+            gameInstance = new Phaser.Game(config);
+            createFloatingHearts();
+        }
+
+        function showLevelTransition() {
+            const nextLevel = DIFFICULTY_PROGRESSION[currentLevelIndex];
+            const transition = document.getElementById('levelTransition');
+            
+            document.getElementById('transitionTitle').textContent = '🎉 BRAVO! 🎉';
+            document.getElementById('transitionMessage').textContent = nextLevel.nextLevelMessage;
+            document.getElementById('nextLevel').textContent = `Niveau ${nextLevel.level + 1} en cours...`;
+            
+            transition.classList.add('show');
+            
+            setTimeout(() => {
+                transition.classList.remove('show');
+                if (currentLevelIndex < DIFFICULTY_PROGRESSION.length - 1) {
+                    currentLevelIndex++;
+                    startGame();
+                } else {
+                    showGameComplete();
+                }
+            }, 3500);
+        }
+
+        function showGameComplete() {
+            const transition = document.getElementById('levelTransition');
+            transition.classList.add('show');
+            
+            document.getElementById('transitionTitle').textContent = '🏆 JEU COMPLÉTÉ! 🏆';
+            document.getElementById('transitionMessage').innerHTML = 
+                `<strong>TU AS VAINCU TOUS LES NIVEAUX!</strong><br><br>
+                 Leslie, tu es EXTRAORDINAIRE!<br>
+                 Je t\'aime plus que ce jeu! 💕💕💕`;
+            document.getElementById('nextLevel').textContent = 'Clique "Recommencer" pour refaire un défi!';
+        }
+
+        function createGameScene(level) {
+            const GRID_SIZE = level.gridSize;
+            const TILE_SIZE = 50;
+            const PADDING = 20;
+
+            class LoveGameScene extends Phaser.Scene {
+                constructor() {
+                    super({ key: 'LoveGameScene' });
+                    this.grid = [];
+                    this.score = 0;
+                    this.moves = level.moves;
+                    this.selectedCandy = null;
+                    this.isAnimating = false;
+                    this.comboCount = 0;
+                }
+
+                create() {
+                    const gradient = this.make.graphics({ x: 0, y: 0, add: false });
+                    gradient.fillStyle(0xFFE4E1, 1);
+                    gradient.fillRect(0, 0, this.cameras.main.width, this.cameras.main.height);
+                    this.add.existing(gradient);
+
+                    this.initializeGrid();
+                    this.placeObstacles();
+                    this.drawGrid();
+                    this.input.on('pointerdown', this.handleClick, this);
+                    this.updateUI();
+                }
+
+                initializeGrid() {
+                    this.grid = [];
+                    for (let y = 0; y < GRID_SIZE; y++) {
+                        this.grid[y] = [];
+                        for (let x = 0; x < GRID_SIZE; x++) {
+                            let type;
+                            do {
+                                type = Phaser.Utils.Array.GetRandom(HEART_TYPES.slice(0, level.heartTypes));
+                            } while (this.wouldFormMatch(x, y, type));
+                            
+                            this.grid[y][x] = {
+                                type: type,
+                                x: x,
+                                y: y,
+                                graphics: null,
+                                locked: false,
+                                frozen: 0
+                            };
+                        }
+                    }
+                }
+
+                placeObstacles() {
+                    let placed = 0;
+                    while (placed < level.lockedCells) {
+                        const x = Phaser.Math.Between(0, GRID_SIZE - 1);
+                        const y = Phaser.Math.Between(0, GRID_SIZE - 1);
+                        if (!this.grid[y][x].locked && this.grid[y][x].frozen === 0) {
+                            this.grid[y][x].locked = true;
+                            placed++;
+                        }
+                    }
+
+                    placed = 0;
+                    while (placed < level.frozenCells) {
+                        const x = Phaser.Math.Between(0, GRID_SIZE - 1);
+                        const y = Phaser.Math.Between(0, GRID_SIZE - 1);
+                        if (!this.grid[y][x].locked && this.grid[y][x].frozen === 0) {
+                            this.grid[y][x].frozen = 3;
+                            placed++;
+                        }
+                    }
+                }
+
+                wouldFormMatch(x, y, type) {
+                    if (x >= 2) {
+                        if (this.grid[y][x-1] && this.grid[y][x-2] &&
+                            this.grid[y][x-1].type.emoji === type.emoji &&
+                            this.grid[y][x-2].type.emoji === type.emoji) {
+                            return true;
+                        }
+                    }
+                    if (y >= 2) {
+                        if (this.grid[y-1][x] && this.grid[y-2][x] &&
+                            this.grid[y-1][x].type.emoji === type.emoji &&
+                            this.grid[y-2][x].type.emoji === type.emoji) {
+                            return true;
+                        }
+                    }
+                    return false;
+                }
+
+                drawGrid() {
+                    this.grid.forEach((row, y) => {
+                        row.forEach((heart, x) => {
+                            if (heart.graphics) {
+                                heart.graphics.destroy();
+                            }
+
+                            const posX = PADDING + x * TILE_SIZE + TILE_SIZE / 2;
+                            const posY = PADDING + y * TILE_SIZE + TILE_SIZE / 2;
+
+                            const container = this.add.container(posX, posY);
+                            
+                            const bg = this.make.graphics({ x: 0, y: 0, add: false });
+                            bg.fillStyle(heart.type.color, 0.3);
+                            bg.fillCircle(0, 0, TILE_SIZE / 2 - 2);
+                            bg.lineStyle(3, heart.type.color, 0.8);
+                            bg.strokeCircle(0, 0, TILE_SIZE / 2 - 2);
+                            container.add(bg);
+
+                            let emoji = heart.type.emoji;
+                            if (heart.locked) emoji = '🔒';
+                            if (heart.frozen > 0) emoji = '❄️';
+
+                            const emojiText = this.add.text(0, 0, emoji, { fontSize: '32px' });
+                            emojiText.setOrigin(0.5);
+                            container.add(emojiText);
+
+                            this.add.existing(container);
+                            heart.graphics = container;
+
+                            if (!heart.locked && heart.frozen === 0) {
+                                container.setInteractive(
+                                    new Phaser.Geom.Circle(0, 0, TILE_SIZE / 2),
+                                    Phaser.Geom.Circle.Contains
+                                );
+                            }
+                        });
+                    });
+                }
+
+                handleClick(pointer) {
+                    if (this.isAnimating || this.moves <= 0) return;
+
+                    const gridX = Math.floor((pointer.x - PADDING) / TILE_SIZE);
+                    const gridY = Math.floor((pointer.y - PADDING) / TILE_SIZE);
+
+                    if (gridX < 0 || gridX >= GRID_SIZE || gridY < 0 || gridY >= GRID_SIZE) return;
+
+                    const clickedHeart = this.grid[gridY][gridX];
+                    if (clickedHeart.locked || clickedHeart.frozen > 0) return;
+
+                    if (!this.selectedCandy) {
+                        this.selectedCandy = clickedHeart;
+                        this.highlightHeart(clickedHeart);
+                    } else if (this.selectedCandy === clickedHeart) {
+                        this.unhighlightHeart(this.selectedCandy);
+                        this.selectedCandy = null;
+                    } else if (this.isAdjacent(this.selectedCandy, clickedHeart)) {
+                        this.swapHearts(this.selectedCandy, clickedHeart);
+                    } else {
+                        this.unhighlightHeart(this.selectedCandy);
+                        this.selectedCandy = clickedHeart;
+                        this.highlightHeart(clickedHeart);
+                    }
+                }
+
+                isAdjacent(heart1, heart2) {
+                    const dx = Math.abs(heart1.x - heart2.x);
+                    const dy = Math.abs(heart1.y - heart2.y);
+                    return (dx === 1 && dy === 0) || (dx === 0 && dy === 1);
+                }
+
+                highlightHeart(heart) {
+                    if (heart.graphics) {
+                        this.tweens.add({
+                            targets: heart.graphics,
+                            scale: 1.15,
+                            duration: 150
+                        });
+                    }
+                }
+
+                unhighlightHeart(heart) {
+                    if (heart.graphics) {
+                        this.tweens.add({
+                            targets: heart.graphics,
+                            scale: 1,
+                            duration: 150
+                        });
+                    }
+                }
+
+                swapHearts(heart1, heart2) {
+                    this.isAnimating = true;
+                    this.unhighlightHeart(heart1);
+                    this.selectedCandy = null;
+
+                    if (heart1.frozen > 0) heart1.frozen--;
+                    if (heart2.frozen > 0) heart2.frozen--;
+
+                    const tempX = heart1.x, tempY = heart1.y;
+                    heart1.x = heart2.x;
+                    heart1.y = heart2.y;
+                    heart2.x = tempX;
+                    heart2.y = tempY;
+
+                    this.grid[heart1.y][heart1.x] = heart1;
+                    this.grid[heart2.y][heart2.x] = heart2;
+
+                    this.tweens.add({
+                        targets: heart1.graphics,
+                        x: PADDING + heart1.x * TILE_SIZE + TILE_SIZE / 2,
+                        y: PADDING + heart1.y * TILE_SIZE + TILE_SIZE / 2,
+                        duration: 200
+                    });
+
+                    this.tweens.add({
+                        targets: heart2.graphics,
+                        x: PADDING + heart2.x * TILE_SIZE + TILE_SIZE / 2,
+                        y: PADDING + heart2.y * TILE_SIZE + TILE_SIZE / 2,
+                        duration: 200,
+                        onComplete: () => {
+                            this.checkMatches();
+                        }
+                    });
+
+                    this.moves--;
+                    this.updateUI();
+                }
+
+                checkMatches() {
+                    let matched = [];
+
+                    for (let y = 0; y < GRID_SIZE; y++) {
+                        for (let x = 0; x < GRID_SIZE - 2; x++) {
+                            const h1 = this.grid[y][x];
+                            const h2 = this.grid[y][x + 1];
+                            const h3 = this.grid[y][x + 2];
+
+                            if (!h1.locked && !h2.locked && !h3.locked &&
+                                h1.type.emoji === h2.type.emoji && h2.type.emoji === h3.type.emoji) {
+                                if (!matched.includes(h1)) matched.push(h1);
+                                if (!matched.includes(h2)) matched.push(h2);
+                                if (!matched.includes(h3)) matched.push(h3);
+                            }
+                        }
+                    }
+
+                    for (let x = 0; x < GRID_SIZE; x++) {
+                        for (let y = 0; y < GRID_SIZE - 2; y++) {
+                            const h1 = this.grid[y][x];
+                            const h2 = this.grid[y + 1][x];
+                            const h3 = this.grid[y + 2][x];
+
+                            if (!h1.locked && !h2.locked && !h3.locked &&
+                                h1.type.emoji === h2.type.emoji && h2.type.emoji === h3.type.emoji) {
+                                if (!matched.includes(h1)) matched.push(h1);
+                                if (!matched.includes(h2)) matched.push(h2);
+                                if (!matched.includes(h3)) matched.push(h3);
+                            }
+                        }
+                    }
+
+                    if (matched.length > 0) {
+                        this.comboCount++;
+                        this.removeMatches(matched);
+                    } else {
+                        this.comboCount = 0;
+                        this.isAnimating = false;
+                        if (this.moves <= 0) {
+                            this.gameOver();
+                        }
+                    }
+                }
+
+                removeMatches(matched) {
+                    matched.forEach(heart => {
+                        this.tweens.add({
+                            targets: heart.graphics,
+                            scale: 0,
+                            alpha: 0,
+                            duration: 250
+                        });
+                        
+                        this.createLoveExplosion(heart);
+                    });
+
+                    let points = matched.length * 20;
+                    if (this.comboCount > 1) {
+                        points *= this.comboCount;
+                    }
+                    this.score += points;
+
+                    this.time.delayedCall(300, () => {
+                        matched.forEach(heart => {
+                            this.grid[heart.y][heart.x] = null;
+                        });
+                        this.dropHearts();
+                    });
+                }
+
+                createLoveExplosion(heart) {
+                    const x = heart.graphics.x;
+                    const y = heart.graphics.y;
+                    for (let i = 0; i < 5; i++) {
+                        const particle = this.add.text(x, y, '💕', { fontSize: '20px' });
+                        this.tweens.add({
+                            targets: particle,
+                            x: x + Phaser.Math.Between(-80, 80),
+                            y: y + Phaser.Math.Between(-80, 80),
+                            alpha: 0,
+                            duration: 600,
+                            onComplete: () => particle.destroy()
+                        });
+                    }
+                }
+
+                dropHearts() {
+                    let moved = false;
+
+                    for (let x = 0; x < GRID_SIZE; x++) {
+                        for (let y = GRID_SIZE - 1; y > 0; y--) {
+                            if (this.grid[y][x] === null) {
+                                let emptyY = y;
+                                for (let checkY = y - 1; checkY >= 0; checkY--) {
+                                    if (this.grid[checkY][x] !== null) {
+                                        const heart = this.grid[checkY][x];
+                                        this.grid[emptyY][x] = heart;
+                                        this.grid[checkY][x] = null;
+                                        heart.y = emptyY;
+
+                                        this.tweens.add({
+                                            targets: heart.graphics,
+                                            y: PADDING + emptyY * TILE_SIZE + TILE_SIZE / 2,
+                                            duration: 200
+                                        });
+
+                                        moved = true;
+                                        emptyY--;
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    for (let x = 0; x < GRID_SIZE; x++) {
+                        for (let y = 0; y < GRID_SIZE; y++) {
+                            if (this.grid[y][x] === null) {
+                                let type;
+                                do {
+                                    type = Phaser.Utils.Array.GetRandom(HEART_TYPES.slice(0, level.heartTypes));
+                                } while (this.wouldFormMatch(x, y, type));
+                                
+                                this.grid[y][x] = {
+                                    type: type,
+                                    x: x,
+                                    y: y,
+                                    graphics: null,
+                                    locked: false,
+                                    frozen: 0
+                                };
+                                moved = true;
+                            }
+                        }
+                    }
+
+                    if (moved) {
+                        this.time.delayedCall(300, () => {
+                            this.drawGrid();
+                            this.checkMatches();
+                        });
+                    } else {
+                        this.isAnimating = false;
+                        this.updateUI();
+                    }
+                }
+
+                gameOver() {
+                    const success = this.score >= level.targetScore;
+                    
+                    const bg = this.add.rectangle(
+                        this.cameras.main.width / 2,
+                        this.cameras.main.height / 2,
+                        this.cameras.main.width,
+                        this.cameras.main.height,
+                        0x000000,
+                        0.85
+                    );
+
+                    let title = success ? '🎉 BRAVO! 🎉' : '💀 GAME OVER 💀';
+                    let titleColor = success ? '#FFD700' : '#FF4444';
+
+                    const titleText = this.add.text(
+                        this.cameras.main.width / 2,
+                        this.cameras.main.height / 2 - 80,
+                        title,
+                        { fontSize: '40px', fill: titleColor, fontFamily: 'Playfair Display', fontStyle: 'bold' }
+                    );
+                    titleText.setOrigin(0.5);
+
+                    const scoreText = this.add.text(
+                        this.cameras.main.width / 2,
+                        this.cameras.main.height / 2,
+                        `Score: ${this.score} / ${level.targetScore}`,
+                        { fontSize: '32px', fill: '#FFB6D9', fontFamily: 'Fredoka' }
+                    );
+                    scoreText.setOrigin(0.5);
+
+                    if (success) {
+                        showLevelTransition();
+                    } else {
+                        const messageText = this.add.text(
+                            this.cameras.main.width / 2,
+                            this.cameras.main.height / 2 + 80,
+                            'Réessaye! Tu peux le faire bébé! 💕',
+                            { fontSize: '22px', fill: '#FFFFFF', fontFamily: 'Fredoka', fontStyle: 'italic' }
+                        );
+                        messageText.setOrigin(0.5);
+                    }
+                }
+
+                updateUI() {
+                    document.getElementById('score').textContent = this.score;
+                    document.getElementById('moves').textContent = this.moves;
+                    document.getElementById('combo').textContent = this.comboCount + 'x';
+                    
+                    const progress = Math.min((this.score / level.targetScore) * 100, 100);
+                    const progressFill = document.getElementById('progressFill');
+                    progressFill.style.width = progress + '%';
+                    progressFill.textContent = Math.floor(progress) + '%';
+                }
+            }
+
+            return LoveGameScene;
+        }
+
+        function createFloatingHearts() {
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.top = window.innerHeight + 'px';
+                heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                document.body.appendChild(heart);
+                
+                setTimeout(() => heart.remove(), 5000);
+            }, 700);
+        }
+
+        // Démarrer le jeu
+        startGame();
+        createFloatingHearts();
+    </script>
+</body>
+</html>
